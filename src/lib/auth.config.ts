@@ -3,6 +3,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 
 // Lightweight config used in Edge (proxy.ts) — no Prisma import
 export const authConfig: NextAuthConfig = {
+  secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET,
   providers: [
     CredentialsProvider({
       name: "credentials",
